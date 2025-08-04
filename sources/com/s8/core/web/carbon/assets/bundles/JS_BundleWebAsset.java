@@ -2,7 +2,7 @@ package com.s8.core.web.carbon.assets.bundles;
 
 import java.util.List;
 
-import com.s8.core.io.bytes.linked.LinkedBytes;
+import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.assets.basics.JS_WebAsset;

@@ -3,8 +3,8 @@ package com.s8.core.web.carbon.assets.basics;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.core.arch.silicon.SiException;
-import com.s8.core.io.bytes.linked.LinkedBytes;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.Payload;
 import com.s8.core.web.carbon.assets.WebAsset;

@@ -29,8 +29,8 @@ module com.s8.core.web.carbon {
 	
 	/* <dependencies> */
 	requires transitive com.s8.api;
-	requires transitive com.s8.core.io.bytes;
-	requires transitive com.s8.core.io.xml;
+	requires transitive com.s8.base.io.bytes;
+	requires transitive com.s8.base.io.xml;
 	//requires transitive com.s8.core.io.csv;
 	
 	requires transitive com.s8.core.arch.silicon;

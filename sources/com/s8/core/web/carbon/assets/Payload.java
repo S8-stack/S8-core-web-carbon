@@ -1,6 +1,6 @@
 package com.s8.core.web.carbon.assets;
 
-import com.s8.core.io.bytes.linked.LinkedBytes;
+import com.s8.base.io.bytes.linked.LinkedBytes;
 
 public class Payload {
 

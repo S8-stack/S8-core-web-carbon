@@ -2,7 +2,7 @@ package com.s8.core.web.carbon.build.pointers.basics;
 
 import java.nio.file.Path;
 
-import com.s8.core.io.xml.annotations.XML_Type;
+import com.s8.base.io.xml.annotations.XML_Type;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.assets.basics.SVG_WebAsset;
