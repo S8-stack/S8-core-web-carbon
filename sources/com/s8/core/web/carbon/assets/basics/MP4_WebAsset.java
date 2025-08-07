@@ -2,9 +2,9 @@ package com.s8.core.web.carbon.assets.basics;
 
 import java.nio.file.Path;
 
+import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.helium.mime.MIME_Type;
 
 
 /**
@@ -15,8 +15,8 @@ import com.s8.core.web.helium.mime.MIME_Type;
 public class MP4_WebAsset extends BasicWebAsset {	
 	
 	@Override
-	public MIME_Type mime_getType() {
-		return MIME_Type.MP4;
+	public MimeType mime_getType() {
+		return MimeType.MP4;
 	}
 	
 	@Override

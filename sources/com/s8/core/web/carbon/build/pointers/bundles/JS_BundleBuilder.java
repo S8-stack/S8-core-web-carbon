@@ -21,12 +21,12 @@ public class JS_BundleBuilder extends WebAssetPointer {
 
 	private String name;
 	
-	@XML_SetElement(tag = "name")
+	@XML_SetElement(name = "name")
 	public void setName(String name) {
 		this.name =name;
 	}
 	
-	@XML_SetElement(tag = "item")
+	@XML_SetElement(name = "item")
 	public void appendSource(JS_Builder builder) {
 		sources.add(builder);
 	}

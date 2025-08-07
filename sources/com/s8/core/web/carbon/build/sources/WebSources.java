@@ -31,7 +31,7 @@ public class WebSources {
 
 	private String sourcesRelativeWebPathname = CarbonSyntax.ROOT_WEB_PATHNAME;
 
-	@XML_SetElement(tag = "root-web-path")
+	@XML_SetElement(name = "root-web-path")
 	public void setWebPathname(String pathname) {
 		this.sourcesRelativeWebPathname = pathname;
 	}
@@ -49,7 +49,7 @@ public class WebSources {
 	 * 
 	 * @param assetBuilder
 	 */
-	@XML_SetElement(tag = "filter")
+	@XML_SetElement(name = "filter")
 	public void append(WebAssetFilter filter) {
 		filters.add(filter);
 	}
@@ -59,7 +59,7 @@ public class WebSources {
 	 * 
 	 * @param assetBuilder
 	 */
-	@XML_SetElement(tag = "builder")
+	@XML_SetElement(name = "builder")
 	public void append(WebAssetPointer builder) {
 		builders.add(builder);
 	}

@@ -2,9 +2,9 @@ package com.s8.core.web.carbon.assets.basics;
 
 import java.nio.file.Path;
 
+import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.helium.mime.MIME_Type;
 
 
 /**
@@ -14,7 +14,7 @@ import com.s8.core.web.helium.mime.MIME_Type;
  */
 public class X_TextWebAsset extends BasicWebAsset {
 	
-	public @Override MIME_Type mime_getType() { return MIME_Type.TEXT; }
+	public @Override MimeType mime_getType() { return MimeType.TEXT; }
 	public @Override String getTypeName() { return "x (undefined)"; }
 
 	/**

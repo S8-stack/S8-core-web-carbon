@@ -38,7 +38,7 @@ public abstract class WebAssetFilter {
 
 	public PathMatcher pathMatcher;
 
-	@XML_SetElement(tag = "pattern")
+	@XML_SetElement(name = "pattern")
 	public void setPattern(String pattern) {
 		pathMatcher = FileSystems.getDefault().getPathMatcher("glob:"+pattern);
 	}

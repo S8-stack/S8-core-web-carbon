@@ -27,14 +27,14 @@ public class CarbonWebService {
 
 		public List<WebModule> modules;
 
-		@XML_SetElement(tag = "module")
+		@XML_SetElement(name = "module")
 		public void addSources(WebModule module) {
 			this.modules.add(module);
 		}
 
 		public List<WebSources> sources;
 
-		@XML_SetElement(tag = "sources")
+		@XML_SetElement(name = "sources")
 		public void addSources(WebSources sources) {
 			this.sources.add(sources);
 		}
@@ -49,7 +49,7 @@ public class CarbonWebService {
 		
 		public String rootLocalPathname;
 		
-		@XML_SetElement(tag = "root-local-path")
+		@XML_SetElement(name = "root-local-path")
 		public void setRootLocalPath(String pathname) {
 			this.rootLocalPathname = pathname;
 		}

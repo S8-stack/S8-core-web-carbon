@@ -25,7 +25,7 @@ public class Folder extends WebAssetPointer {
 	
 	private List<WebAssetPointer> builders;
 	
-	@XML_SetElement(tag = "builder")
+	@XML_SetElement(name = "builder")
 	public void addBuilder(WebAssetPointer builder) {
 		builders.add(builder);
 	}

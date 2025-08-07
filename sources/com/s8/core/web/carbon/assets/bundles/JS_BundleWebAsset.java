@@ -3,11 +3,11 @@ package com.s8.core.web.carbon.assets.bundles;
 import java.util.List;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
+import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.assets.basics.JS_WebAsset;
 import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.helium.mime.MIME_Type;
 
 public class JS_BundleWebAsset extends BundleWebAsset {
 
@@ -34,8 +34,8 @@ public class JS_BundleWebAsset extends BundleWebAsset {
 	}
 
 	@Override
-	public MIME_Type mime_getType() {
-		return MIME_Type.JS;
+	public MimeType mime_getType() {
+		return MimeType.JS;
 	}
 	
 

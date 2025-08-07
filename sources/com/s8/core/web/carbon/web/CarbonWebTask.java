@@ -1,6 +1,7 @@
 package com.s8.core.web.carbon.web;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
+import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.arch.silicon.SiException;
 import com.s8.core.arch.silicon.async.AsyncSiTask;
 import com.s8.core.arch.silicon.async.MthProfile;
@@ -13,7 +14,6 @@ import com.s8.core.web.helium.http2.headers.ContentLength;
 import com.s8.core.web.helium.http2.headers.ContentType;
 import com.s8.core.web.helium.http2.headers.Status;
 import com.s8.core.web.helium.http2.messages.HTTP2_Message;
-import com.s8.core.web.helium.mime.MIME_Type;
 
 
 /**
@@ -90,7 +90,7 @@ public class CarbonWebTask implements AsyncSiTask {
 		response.status = new Status(HTTP2_Status.OK);
 
 		// content-type
-		MIME_Type mime_Type = webAsset.mime_getType();
+		MimeType mime_Type = webAsset.mime_getType();
 		if(mime_Type!=null) {
 			/*
 				if(type.)) {
@@ -119,7 +119,7 @@ public class CarbonWebTask implements AsyncSiTask {
 		// headers
 		response.status = new Status(status);
 		// MIME_Type.get("text").getTemplate() == "text"
-		response.contentType = new ContentType(MIME_Type.TEXT);
+		response.contentType = new ContentType(MimeType.TEXT);
 		response.contentLength = new ContentLength(Integer.toString(bytes.length));
 
 		response.appendDataFragment(new LinkedBytes(bytes));

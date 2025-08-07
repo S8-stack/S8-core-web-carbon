@@ -3,10 +3,10 @@ package com.s8.core.web.carbon.assets;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.arch.titanium.handlers.h1.H1Handler;
 import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.helium.mime.MIME_Type;
 
 
 /**
@@ -55,7 +55,7 @@ public abstract class WebAsset extends H1Handler<Payload> {
 		watchers.add(watcher);
 	}
 	
-	public abstract MIME_Type mime_getType();
+	public abstract MimeType mime_getType();
 	
 
 	/**
