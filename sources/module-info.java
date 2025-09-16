@@ -1,10 +1,12 @@
 /**
  * 
- */
-/**
  * @author pierreconvert
  *
  */
+
+import com.s8.meta.modular.S8Module;
+
+@S8Module(target = "S8-core-web-carbon")
 module com.s8.core.web.carbon {
 
 
@@ -28,6 +30,7 @@ module com.s8.core.web.carbon {
 
 	
 	/* <dependencies> */
+	requires com.s8.meta;
 	requires transitive com.s8.api;
 	requires transitive com.s8.base.io.bytes;
 	requires transitive com.s8.base.io.xml;
@@ -36,5 +39,6 @@ module com.s8.core.web.carbon {
 	requires transitive com.s8.core.arch.titanium;
 	requires transitive com.s8.core.web.helium;
 	/* </dependencies> */
-	
+
+
 }
