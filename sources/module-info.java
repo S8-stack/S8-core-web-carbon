@@ -11,6 +11,7 @@ import com.s8.meta.modular.S8ModuleDescriptor;
 @S8ModuleDescriptor(def = S8CoreWebCarbon.class)
 module com.s8.core.web.carbon {
 
+	exports com.s8.core.web.carbon;
 
 	/* <carbon> */
 	exports com.s8.core.web.carbon.assets;
