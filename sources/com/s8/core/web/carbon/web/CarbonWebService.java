@@ -99,9 +99,9 @@ public class CarbonWebService {
 			try {
 				S8Module s8Module = S8ModuleUtilities.retrieveS8Counterpart(module, false);
 				if(s8Module != null && s8Module.hasWebSources()) {
-					new WebSourcesV2(s8Module).build(context);	
+					new WebSourcesV2(s8Module.getWebSources()).build(context);	
 				}
-			} 
+			}
 			catch (IllegalArgumentException 
 					| IllegalAccessException 
 					| NoSuchFieldException 

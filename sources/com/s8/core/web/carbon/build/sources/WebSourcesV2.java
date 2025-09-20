@@ -8,42 +8,36 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 
 import com.s8.base.io.files.mime.MimeType;
-import com.s8.base.io.xml.annotations.XML_SetElement;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.assets.basics.BasicWebAsset;
 import com.s8.core.web.carbon.build.CarbonBuildContext;
-import com.s8.core.web.carbon.syntax.CarbonSyntax;
 import com.s8.meta.environment.S8Env;
-import com.s8.meta.modular.S8Module;
+import com.s8.meta.modular.S8WebSources;
 
 public class WebSourcesV2 {
-
-
-
-	private String sourcesRelativeWebPathname = CarbonSyntax.ROOT_WEB_PATHNAME;
-
-	@XML_SetElement(name = "root-web-path")
-	public void setWebPathname(String pathname) {
-		this.sourcesRelativeWebPathname = pathname;
-	}
-
-	
-	private final String webPathname;
 	
 	private final Path localPath;
 	
+	private final boolean isVerbose;
+	
 	private CachePolicy cachePolicy;
 	
-	public WebSourcesV2(S8Module module) throws IOException{
+	
+	/**
+	 * 
+	 * @param webSources
+	 * @throws IOException
+	 */
+	public WebSourcesV2(S8WebSources webSources) throws IOException{
 		
-		webPathname =  module.getWebPathname();
 		
-		localPath = module.getWebSourcesLocalPath().resolve(webPathname);
+		localPath = webSources.getLocalPath();
 		
 		cachePolicy = CachePolicy.getAuto(S8Env.LOCAL.getMode());
-	}
 
+		isVerbose = webSources.isVerbose();
+	}
 
 	/**
 	 * 
@@ -52,15 +46,9 @@ public class WebSourcesV2 {
 	 */
 	public void build(CarbonBuildContext context) throws Exception {
 
-
-		String sourcesWebPathname = webPathname.concat(this.sourcesRelativeWebPathname);
-		Path sourcesLocalPath = localPath;
-
-
 		// register directory and sub-directories
-
 		
-		Files.walkFileTree(sourcesLocalPath, new FileVisitor<Path>() {
+		Files.walkFileTree(localPath, new FileVisitor<Path>() {
 
 			@Override
 			public FileVisitResult preVisitDirectory(Path path, BasicFileAttributes attrs)
@@ -73,8 +61,8 @@ public class WebSourcesV2 {
 			public FileVisitResult visitFile(Path path, BasicFileAttributes attrs) throws IOException {
 				
 				if(Files.isRegularFile(path)){
-					Path relativePath = sourcesLocalPath.relativize(path);
-					String fileWebPathname = sourcesWebPathname + relativePath.toString();
+					Path relativePath = localPath.relativize(path);
+					String fileWebPathname = '/' + relativePath.toString();
 					capture(context, fileWebPathname, path);
 				}
 				return FileVisitResult.CONTINUE;
@@ -82,7 +70,7 @@ public class WebSourcesV2 {
 
 			@Override
 			public FileVisitResult visitFileFailed(Path path, IOException exception) throws IOException {
-				if(context.isVerbose()) {
+				if(isVerbose) {
 					System.out.println("Failed to load file: "+path);
 				}
 				return FileVisitResult.CONTINUE;
@@ -104,8 +92,9 @@ public class WebSourcesV2 {
 	 * @param context
 	 * @param webPathname
 	 * @param localPath
+	 * @throws IOException 
 	 */
-	private void capture(CarbonBuildContext context, String webPathname, Path localPath) {
+	private void capture(CarbonBuildContext context, String webPathname, Path localPath) throws IOException {
 		if(!context.isWebPathnameRegistered(webPathname)) {
 			
 			MimeType mimeType = MimeType.parseFilename(webPathname);
@@ -123,13 +112,14 @@ public class WebSourcesV2 {
 			WebAsset asset = createAsset(context, mimeType, webPathname, localPath, fragmentLength);
 			
 			// advertise
-			if(context.isVerbose()) {
+			if(isVerbose) {
 				System.out.println("> new asset captured: "+asset);
 			}
 			
 			// append the asset
+			context.getContainer().appendAsset(webPathname, asset);
 			for(String variant : mimeType.getPathnameVariants(webPathname)) {
-				context.getContainer().appendAsset(variant, asset);		
+				context.getContainer().appendAsset(variant, asset);
 			}
 			
 			context.getUpdater().appendWatched(localPath, asset);
