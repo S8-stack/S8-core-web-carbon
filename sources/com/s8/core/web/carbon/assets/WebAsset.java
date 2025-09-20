@@ -55,7 +55,7 @@ public abstract class WebAsset extends H1Handler<Payload> {
 		watchers.add(watcher);
 	}
 	
-	public abstract MimeType mime_getType();
+	public abstract MimeType getMimeType();
 	
 
 	/**

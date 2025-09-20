@@ -11,15 +11,7 @@ import com.s8.core.web.carbon.build.CarbonBuildContext;
 import com.s8.core.web.carbon.build.pointers.WebAssetPointer;
 import com.s8.core.web.carbon.web.AssetContainerModule;
 
-@XML_Type(name = "basic", sub= {
-		HTML_Pointer.class,
-		CSS_Pointer.class,
-		JS_Builder.class,
-		JSON_Builder.class,
-		PNG_Builder.class,
-		JPG_Pointer.class,
-		SVG_Builder.class
-})
+@XML_Type(name = "basic", sub= {})
 public abstract class BasicWebAssetPointer extends WebAssetPointer {
 
 

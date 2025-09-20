@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
+import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.arch.silicon.SiException;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.Payload;
@@ -17,9 +18,12 @@ import com.s8.core.web.helium.http2.HTTP2_Status;
  * @author pierreconvert
  *
  */
-public abstract class BasicWebAsset extends WebAsset {
+public class BasicWebAsset extends WebAsset {
 
 
+	
+	private final MimeType mimeType;
+	
 	private int fragmentLength;
 
 	private Path path;
@@ -29,12 +33,15 @@ public abstract class BasicWebAsset extends WebAsset {
 	/**
 	 * 
 	 */
-	public BasicWebAsset(AssetContainerModule module, 
+	public BasicWebAsset(AssetContainerModule module,
+			MimeType mimeType,
 			String webPathname, 
 			Path path, 
 			CachePolicy cachePolicy, 
 			int fragmentLength) {
 		super(module, webPathname, cachePolicy);
+		
+		this.mimeType = mimeType;
 		this.path = path;
 		this.fragmentLength = fragmentLength;
 	}
@@ -124,10 +131,23 @@ public abstract class BasicWebAsset extends WebAsset {
 	}
 
 
-	public abstract String getTypeName();
-
 	@Override
 	public String toString() {
 		return getTypeName()+" "+getWebPathname()+" ("+path.toString()+")";
 	}
+
+
+
+	private String getTypeName() {
+		return mimeType.name();
+	}
+
+
+
+	@Override
+	public MimeType getMimeType() {
+		return mimeType;
+	}
+
+
 }

@@ -6,7 +6,7 @@ import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
-import com.s8.core.web.carbon.assets.basics.JS_WebAsset;
+import com.s8.core.web.carbon.assets.basics.BasicWebAsset;
 import com.s8.core.web.carbon.web.AssetContainerModule;
 
 public class JS_BundleWebAsset extends BundleWebAsset {
@@ -14,7 +14,7 @@ public class JS_BundleWebAsset extends BundleWebAsset {
 
 	private int fragmentLength;
 
-	private List<JS_WebAsset> sources;
+	private List<BasicWebAsset> sources;
 
 	private LinkedBytes bytes;
 
@@ -22,7 +22,7 @@ public class JS_BundleWebAsset extends BundleWebAsset {
 			String webPathname, 
 			CachePolicy cacheControl, 
 			int fragmentLength,
-			List<JS_WebAsset> sources) {
+			List<BasicWebAsset> sources) {
 		super(module, webPathname, cacheControl);
 		this.fragmentLength = fragmentLength;
 		this.sources = sources;
@@ -34,7 +34,7 @@ public class JS_BundleWebAsset extends BundleWebAsset {
 	}
 
 	@Override
-	public MimeType mime_getType() {
+	public MimeType getMimeType() {
 		return MimeType.JS;
 	}
 	
@@ -74,7 +74,7 @@ public class JS_BundleWebAsset extends BundleWebAsset {
 	}
 
 	@Override
-	public JS_WebAsset getSource(int index) {
+	public BasicWebAsset getSource(int index) {
 		return sources.get(index);
 	}
 

@@ -8,15 +8,12 @@ import com.s8.base.io.xml.annotations.XML_Type;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.build.CarbonBuildContext;
-import com.s8.core.web.carbon.build.pointers.basics.BasicWebAssetPointer;
-import com.s8.core.web.carbon.build.pointers.bundles.JS_BundleBuilder;
-import com.s8.core.web.carbon.build.pointers.folder.Folder;
 
 
-@XML_Type(name = "builder", sub= {
-		BasicWebAssetPointer.class,
-		JS_BundleBuilder.class,
-		Folder.class
+@XML_Type(name = "builder", sub = {
+		// BasicWebAssetPointer.class,
+		// JS_BundleBuilder.class,
+		// Folder.class
 })
 public abstract class WebAssetPointer {
 	

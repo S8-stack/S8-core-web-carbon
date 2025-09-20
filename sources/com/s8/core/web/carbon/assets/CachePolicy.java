@@ -1,5 +1,6 @@
 package com.s8.core.web.carbon.assets;
 
+import com.s8.meta.environment.S8Mode;
 
 /**
  * 
@@ -39,6 +40,20 @@ public enum CachePolicy {
 	 */
 	private CachePolicy(String value) {
 		this.value = value;
+	}
+
+
+	/**
+	 * 
+	 * @param mode
+	 * @return
+	 */
+	public static CachePolicy getAuto(S8Mode mode) {
+		switch(mode) {
+		case DEV : return DEBUG;
+		case PROD : return STABLE;
+		default : return DEBUG;
+		}
 	}
 	
 	

@@ -9,14 +9,6 @@ import com.s8.core.web.carbon.build.CarbonBuildContext;
 import com.s8.core.web.carbon.build.filters.WebAssetFilter;
 
 @XML_Type(name = "basic-filter", sub = {
-		HTML_Filter.class,
-		CSS_Filter.class,
-		JS_Filter.class,
-		JSON_Filter.class,
-		PNG_Filter.class,
-		JPG_Filter.class,
-		SVG_Filter.class,
-		X_TextFilter.class
 })
 public abstract class BasicWebAssetFilter extends WebAssetFilter {
 	

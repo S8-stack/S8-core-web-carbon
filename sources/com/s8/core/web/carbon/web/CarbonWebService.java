@@ -1,6 +1,5 @@
 package com.s8.core.web.carbon.web;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +11,11 @@ import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.web.carbon.build.CarbonBuildContext;
 import com.s8.core.web.carbon.build.sources.WebModule;
 import com.s8.core.web.carbon.build.sources.WebSources;
+import com.s8.core.web.carbon.build.sources.WebSourcesV2;
 import com.s8.core.web.helium.http2.messages.HTTP2_Message;
+import com.s8.meta.build.S8BuildException;
+import com.s8.meta.modular.S8Module;
+import com.s8.meta.modular.S8ModuleUtilities;
 
 /**
  * 
@@ -64,10 +67,7 @@ public class CarbonWebService {
 			sources = new ArrayList<>();
 		}
 	}
-
-
-	public final static String ROOT_WEB_PATHNAME = "/";
-
+	
 	private final SiliconEngine app;
 
 	private boolean isVerbose;
@@ -95,15 +95,24 @@ public class CarbonWebService {
 
 		CarbonBuildContext context = new CarbonBuildContext(webModule, updateModule, true);
 		
-		
-		String webPathname = ROOT_WEB_PATHNAME;
-		Path localPath = Path.of(config.rootLocalPathname);
-		
-		// modules
-		for(WebModule module : config.modules) { module.build(xml_Context, context, webPathname, localPath); }
-		
-		// sources
-		for(WebSources sources : config.sources) { sources.build(context, webPathname, localPath); }
+		ModuleLayer.boot().modules().forEach(module -> {
+			try {
+				S8Module s8Module = S8ModuleUtilities.retrieveS8Counterpart(module, false);
+				if(s8Module != null && s8Module.hasWebSources()) {
+					new WebSourcesV2(s8Module).build(context);	
+				}
+			} 
+			catch (IllegalArgumentException 
+					| IllegalAccessException 
+					| NoSuchFieldException 
+					| SecurityException
+					| S8BuildException e) {
+				e.printStackTrace();
+			} 
+			catch (Exception e) {
+				e.printStackTrace();
+			}
+		});
 	}
 
 

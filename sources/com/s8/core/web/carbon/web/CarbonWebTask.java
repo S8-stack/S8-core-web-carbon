@@ -90,7 +90,7 @@ public class CarbonWebTask implements AsyncSiTask {
 		response.status = new Status(HTTP2_Status.OK);
 
 		// content-type
-		MimeType mime_Type = webAsset.mime_getType();
+		MimeType mime_Type = webAsset.getMimeType();
 		if(mime_Type!=null) {
 			/*
 				if(type.)) {
