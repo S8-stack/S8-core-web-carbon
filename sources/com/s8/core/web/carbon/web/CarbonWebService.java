@@ -1,17 +1,12 @@
 package com.s8.core.web.carbon.web;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.s8.base.io.xml.annotations.XML_SetAttribute;
 import com.s8.base.io.xml.annotations.XML_SetElement;
 import com.s8.base.io.xml.annotations.XML_Type;
 import com.s8.base.io.xml.codebase.XML_Codebase;
 import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.web.carbon.build.CarbonBuildContext;
-import com.s8.core.web.carbon.build.sources.WebModule;
-import com.s8.core.web.carbon.build.sources.WebSources;
-import com.s8.core.web.carbon.build.sources.WebSourcesV2;
+import com.s8.core.web.carbon.build.WebSourcesBuilder;
 import com.s8.core.web.helium.http2.messages.HTTP2_Message;
 import com.s8.meta.build.S8BuildException;
 import com.s8.meta.modular.S8Module;
@@ -28,19 +23,7 @@ public class CarbonWebService {
 	@XML_Type(name = "CarbonWebServiceConfiguration")
 	public static class Config {
 
-		public List<WebModule> modules;
-
-		@XML_SetElement(name = "module")
-		public void addSources(WebModule module) {
-			this.modules.add(module);
-		}
-
-		public List<WebSources> sources;
-
-		@XML_SetElement(name = "sources")
-		public void addSources(WebSources sources) {
-			this.sources.add(sources);
-		}
+	
 
 		public boolean isVerbose;
 
@@ -63,8 +46,6 @@ public class CarbonWebService {
 		 */
 		public Config() {
 			super();
-			modules = new ArrayList<WebModule>();
-			sources = new ArrayList<>();
 		}
 	}
 	
@@ -99,7 +80,7 @@ public class CarbonWebService {
 			try {
 				S8Module s8Module = S8ModuleUtilities.retrieveS8Counterpart(module, false);
 				if(s8Module != null && s8Module.hasWebSources()) {
-					new WebSourcesV2(s8Module.getWebSources()).build(context);	
+					new WebSourcesBuilder(s8Module.getWebSources()).build(context);	
 				}
 			}
 			catch (IllegalArgumentException 

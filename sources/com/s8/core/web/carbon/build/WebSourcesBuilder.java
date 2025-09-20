@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.build.sources;
+package com.s8.core.web.carbon.build;
 
 import java.io.IOException;
 import java.nio.file.FileVisitResult;
@@ -11,11 +11,10 @@ import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.assets.basics.BasicWebAsset;
-import com.s8.core.web.carbon.build.CarbonBuildContext;
 import com.s8.meta.environment.S8Env;
 import com.s8.meta.modular.S8WebSources;
 
-public class WebSourcesV2 {
+public class WebSourcesBuilder {
 	
 	private final Path localPath;
 	
@@ -29,7 +28,7 @@ public class WebSourcesV2 {
 	 * @param webSources
 	 * @throws IOException
 	 */
-	public WebSourcesV2(S8WebSources webSources) throws IOException{
+	public WebSourcesBuilder(S8WebSources webSources) throws IOException{
 		
 		
 		localPath = webSources.getLocalPath();
