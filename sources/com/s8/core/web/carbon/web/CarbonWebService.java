@@ -66,7 +66,7 @@ public class CarbonWebService {
 	 * @param config
 	 * @throws Exception
 	 */
-	public CarbonWebService(SiliconEngine app, XML_Codebase xml_Context, Config config) throws Exception {
+	public CarbonWebService(ModuleLayer layer, SiliconEngine app, XML_Codebase xml_Context, Config config) throws Exception {
 		super();
 
 		this.app = app;
@@ -76,7 +76,7 @@ public class CarbonWebService {
 
 		CarbonBuildContext context = new CarbonBuildContext(webModule, updateModule, true);
 		
-		ModuleLayer.boot().modules().forEach(module -> {
+		layer.modules().forEach(module -> {
 			try {
 				S8Module s8Module = S8ModuleUtilities.retrieveS8Counterpart(module, false);
 				if(s8Module != null && s8Module.hasWebSources()) {
