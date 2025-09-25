@@ -8,10 +8,10 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 
 import com.s8.base.io.files.mime.MimeType;
+import com.s8.core.web.carbon.S8CoreWebCarbon;
 import com.s8.core.web.carbon.assets.CachePolicy;
 import com.s8.core.web.carbon.assets.WebAsset;
 import com.s8.core.web.carbon.assets.basics.BasicWebAsset;
-import com.s8.meta.environment.S8Env;
 import com.s8.meta.modular.S8WebSources;
 
 public class WebSourcesBuilder {
@@ -33,7 +33,7 @@ public class WebSourcesBuilder {
 		
 		localPath = webSources.getLocalPath();
 		
-		cachePolicy = CachePolicy.getAuto(S8Env.LOCAL.getMode());
+		cachePolicy = CachePolicy.getAuto(S8CoreWebCarbon.MODULE.getMode());
 
 		isVerbose = webSources.isVerbose();
 	}
