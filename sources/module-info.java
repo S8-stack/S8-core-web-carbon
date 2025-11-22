@@ -14,11 +14,11 @@ module com.s8.core.web.carbon {
 	exports com.s8.core.web.carbon;
 
 	/* <carbon> */
-	exports com.s8.core.web.carbon.assets;
+	exports com.s8.core.web.carbon.elements;
 	
 	exports com.s8.core.web.carbon.build;
 
-	exports com.s8.core.web.carbon.web;
+	exports com.s8.core.web.carbon.core;
 	/* </carbon> */
 
 	

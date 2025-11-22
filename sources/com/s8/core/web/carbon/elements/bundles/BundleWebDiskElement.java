@@ -1,13 +1,13 @@
-package com.s8.core.web.carbon.assets.bundles;
+package com.s8.core.web.carbon.elements.bundles;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.core.arch.silicon.SiException;
 import com.s8.core.arch.titanium.handlers.h1.H1Handler;
-import com.s8.core.web.carbon.assets.CachePolicy;
-import com.s8.core.web.carbon.assets.Payload;
-import com.s8.core.web.carbon.assets.WebAsset;
-import com.s8.core.web.carbon.assets.WebAssetWatcher;
-import com.s8.core.web.carbon.web.AssetContainerModule;
+import com.s8.core.web.carbon.core.ContainerModule;
+import com.s8.core.web.carbon.elements.CachePolicy;
+import com.s8.core.web.carbon.elements.Payload;
+import com.s8.core.web.carbon.elements.WebDiskElementWatcher;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.helium.http2.HTTP2_Status;
 
 
@@ -16,18 +16,18 @@ import com.s8.core.web.helium.http2.HTTP2_Status;
  * @author pierreconvert
  *
  */
-public abstract class BundleWebAsset extends WebAsset implements WebAssetWatcher {
+public abstract class BundleWebDiskElement extends WebDiskElement implements WebDiskElementWatcher {
 
 	public abstract int getNbSources();
 
-	public abstract WebAsset getSource(int index);
+	public abstract WebDiskElement getSource(int index);
 
 
 	private boolean[] isFragmentAvailable;
 
 	protected LinkedBytes[] fragments;
 
-	public BundleWebAsset(AssetContainerModule module, String webPathname, CachePolicy cacheControl) {
+	public BundleWebDiskElement(ContainerModule module, String webPathname, CachePolicy cacheControl) {
 		super(module, webPathname, cacheControl);
 	}
 

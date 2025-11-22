@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.assets;
+package com.s8.core.web.carbon.elements;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,14 +6,14 @@ import java.util.List;
 import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.arch.titanium.handlers.h1.H1Handler;
-import com.s8.core.web.carbon.web.AssetContainerModule;
+import com.s8.core.web.carbon.core.ContainerModule;
 
 
 /**
  * @author pc
  *
  */
-public abstract class WebAsset extends H1Handler<Payload> {
+public abstract class WebDiskElement extends H1Handler<Payload> {
 	
 	
 	
@@ -27,10 +27,10 @@ public abstract class WebAsset extends H1Handler<Payload> {
 	private final String webPathname;
 	
 	
-	protected final AssetContainerModule module;
+	protected final ContainerModule module;
 
 	
-	protected List<WebAssetWatcher> watchers;
+	protected List<WebDiskElementWatcher> watchers;
 	
 	
 	/**
@@ -38,7 +38,7 @@ public abstract class WebAsset extends H1Handler<Payload> {
 	 * @param webPathname
 	 * @param cacheControl
 	 */
-	public WebAsset(AssetContainerModule module, String webPathname, CachePolicy cacheControl) {
+	public WebDiskElement(ContainerModule module, String webPathname, CachePolicy cacheControl) {
 		super();
 		this.module = module;
 		this.webPathname = webPathname;
@@ -48,7 +48,7 @@ public abstract class WebAsset extends H1Handler<Payload> {
 		
 	}
 
-	public void addWatcher(WebAssetWatcher watcher) {
+	public void addWatcher(WebDiskElementWatcher watcher) {
 		if(watchers==null) {
 			watchers = new ArrayList<>();
 		}

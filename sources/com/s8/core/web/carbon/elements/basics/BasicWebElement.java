@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.assets.basics;
+package com.s8.core.web.carbon.elements.basics;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -6,11 +6,11 @@ import java.nio.file.Path;
 import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.arch.silicon.SiException;
-import com.s8.core.web.carbon.assets.CachePolicy;
-import com.s8.core.web.carbon.assets.Payload;
-import com.s8.core.web.carbon.assets.WebAsset;
-import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.carbon.web.FileDiskTask;
+import com.s8.core.web.carbon.core.ContainerModule;
+import com.s8.core.web.carbon.core.FileDiskTask;
+import com.s8.core.web.carbon.elements.CachePolicy;
+import com.s8.core.web.carbon.elements.Payload;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.helium.http2.HTTP2_Status;
 
 /**
@@ -18,7 +18,7 @@ import com.s8.core.web.helium.http2.HTTP2_Status;
  * @author pierreconvert
  *
  */
-public class BasicWebAsset extends WebAsset {
+public class BasicWebElement extends WebDiskElement {
 
 
 	
@@ -33,7 +33,7 @@ public class BasicWebAsset extends WebAsset {
 	/**
 	 * 
 	 */
-	public BasicWebAsset(AssetContainerModule module,
+	public BasicWebElement(ContainerModule module,
 			MimeType mimeType,
 			String webPathname, 
 			Path path, 

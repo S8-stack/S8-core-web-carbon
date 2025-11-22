@@ -1,6 +1,6 @@
-package com.s8.core.web.carbon.assets;
+package com.s8.core.web.carbon.elements;
 
-public enum WebAssetState {
+public enum WebDiskElementState {
 
 	NOT_INITIATED,
 	LOADING_INITIATED,

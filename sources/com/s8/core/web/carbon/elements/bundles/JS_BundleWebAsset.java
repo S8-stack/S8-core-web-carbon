@@ -1,34 +1,34 @@
-package com.s8.core.web.carbon.assets.bundles;
+package com.s8.core.web.carbon.elements.bundles;
 
 import java.util.List;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.base.io.files.mime.MimeType;
-import com.s8.core.web.carbon.assets.CachePolicy;
-import com.s8.core.web.carbon.assets.WebAsset;
-import com.s8.core.web.carbon.assets.basics.BasicWebAsset;
-import com.s8.core.web.carbon.web.AssetContainerModule;
+import com.s8.core.web.carbon.core.ContainerModule;
+import com.s8.core.web.carbon.elements.CachePolicy;
+import com.s8.core.web.carbon.elements.WebDiskElement;
+import com.s8.core.web.carbon.elements.basics.BasicWebElement;
 
-public class JS_BundleWebAsset extends BundleWebAsset {
+public class JS_BundleWebAsset extends BundleWebDiskElement {
 
 
 	private int fragmentLength;
 
-	private List<BasicWebAsset> sources;
+	private List<BasicWebElement> sources;
 
 	private LinkedBytes bytes;
 
-	public JS_BundleWebAsset(AssetContainerModule module, 
+	public JS_BundleWebAsset(ContainerModule module, 
 			String webPathname, 
 			CachePolicy cacheControl, 
 			int fragmentLength,
-			List<BasicWebAsset> sources) {
+			List<BasicWebElement> sources) {
 		super(module, webPathname, cacheControl);
 		this.fragmentLength = fragmentLength;
 		this.sources = sources;
 		
 		// add this bundle as a watcher for all sources
-		for(WebAsset source : sources) {
+		for(WebDiskElement source : sources) {
 			source.addWatcher(this);
 		}
 	}
@@ -74,7 +74,7 @@ public class JS_BundleWebAsset extends BundleWebAsset {
 	}
 
 	@Override
-	public BasicWebAsset getSource(int index) {
+	public BasicWebElement getSource(int index) {
 		return sources.get(index);
 	}
 

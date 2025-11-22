@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.web;
+package com.s8.core.web.carbon.core;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -38,7 +38,7 @@ public abstract class FileDiskTask extends CarbonDiskTask {
 	 * @param source
 	 * @throws IOException 
 	 */
-	public FileDiskTask(AssetContainerModule module, Path path, int fragmentLength) {
+	public FileDiskTask(ContainerModule module, Path path, int fragmentLength) {
 		super(module);
 		this.path = path;
 		this.fragmentLength = fragmentLength;

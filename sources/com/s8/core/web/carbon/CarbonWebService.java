@@ -6,14 +6,17 @@ import com.s8.base.io.xml.annotations.XML_Type;
 import com.s8.base.io.xml.codebase.XML_Codebase;
 import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.web.carbon.build.CarbonBuildContext;
-import com.s8.core.web.carbon.build.WebSourcesBuilder;
-import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.carbon.web.AssetUpdateModule;
-import com.s8.core.web.carbon.web.CarbonWebTask;
+import com.s8.core.web.carbon.build.WebElementsBuilder;
+import com.s8.core.web.carbon.core.CarbonWebTask;
+import com.s8.core.web.carbon.core.ContainerModule;
+import com.s8.core.web.carbon.core.UpdateModule;
+import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.helium.http2.messages.HTTP2_Message;
 import com.s8.meta.build.S8BuildException;
 import com.s8.meta.modular.S8Module;
 import com.s8.meta.modular.S8ModuleUtilities;
+import com.s8.meta.modular.S8WebAssets;
+import com.s8.meta.modular.S8WebSources;
 
 /**
  * 
@@ -56,10 +59,10 @@ public class CarbonWebService {
 
 	private boolean isVerbose;
 
-	private AssetContainerModule webModule;
+	private ContainerModule webModule;
 
 
-	private AssetUpdateModule updateModule;
+	private UpdateModule updateModule;
 
 
 	/**
@@ -74,16 +77,43 @@ public class CarbonWebService {
 
 		this.app = app;
 		this.isVerbose = config.isVerbose;
-		this.updateModule = new AssetUpdateModule(app, isVerbose);
-		this.webModule = new AssetContainerModule(app, isVerbose);
+		this.updateModule = new UpdateModule(app, isVerbose);
+		this.webModule = new ContainerModule(app, isVerbose);
 
 		CarbonBuildContext context = new CarbonBuildContext(webModule, updateModule, true);
 		
+		
+		/* load modules */
 		layer.modules().forEach(module -> {
 			try {
 				S8Module s8Module = S8ModuleUtilities.retrieveS8Counterpart(module, false);
-				if(s8Module != null && s8Module.hasWebSources()) {
-					new WebSourcesBuilder(s8Module.getWebSources()).build(context);	
+				if(s8Module != null) {
+					
+					
+					/* sources */
+					if(s8Module.hasWebSources()) {
+						S8WebSources webSources = s8Module.getWebSources();
+						
+						WebElementsBuilder builder = new WebElementsBuilder(
+								webSources.getLocalPath(), /* root path */
+								CachePolicy.getAuto(S8CoreWebCarbon.MODULE.getMode()), /* infer cache policy */
+								webSources.isLoadingVerbose());
+						
+						builder.build(context);
+					}
+					
+					/* assets */
+					if(s8Module.hasWebAssets()) {
+						S8WebAssets webAssets = s8Module.getWebAssets();
+						
+						WebElementsBuilder builder = new WebElementsBuilder(
+								webAssets.getLocalPath(), /* root path */
+								CachePolicy.STABLE, /* infer cache policy */
+								webAssets.isLoadingVerbose());
+						
+						builder.build(context);
+					}
+					
 				}
 			}
 			catch (IllegalArgumentException 

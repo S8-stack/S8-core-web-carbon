@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.web;
+package com.s8.core.web.carbon.core;
 
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
@@ -12,7 +12,7 @@ import java.nio.file.WatchEvent;
 import java.nio.file.WatchKey;
 
 import com.s8.core.arch.silicon.watch.WatchSiTask;
-import com.s8.core.web.carbon.assets.WebAsset;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 
 /**
  * 
@@ -22,7 +22,7 @@ import com.s8.core.web.carbon.assets.WebAsset;
 public class WatchAndUpdateTask implements WatchSiTask {
 
 
-	private final AssetUpdateModule module;
+	private final UpdateModule module;
 
 	private boolean isVerbose;
 
@@ -32,7 +32,7 @@ public class WatchAndUpdateTask implements WatchSiTask {
 	 * @param module
 	 * @param isVerbose
 	 */
-	public WatchAndUpdateTask(AssetUpdateModule module, boolean isVerbose) {
+	public WatchAndUpdateTask(UpdateModule module, boolean isVerbose) {
 		super();
 		this.module = module;
 		this.isVerbose = isVerbose;
@@ -42,7 +42,7 @@ public class WatchAndUpdateTask implements WatchSiTask {
 	@Override
 	public WatchSiTask run() {
 
-		WebAsset asset;
+		WebDiskElement asset;
 
 
 		// wait for key to be signalled

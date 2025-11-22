@@ -4,9 +4,9 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.s8.core.web.carbon.assets.WebAsset;
-import com.s8.core.web.carbon.web.AssetContainerModule;
-import com.s8.core.web.carbon.web.AssetUpdateModule;
+import com.s8.core.web.carbon.core.ContainerModule;
+import com.s8.core.web.carbon.core.UpdateModule;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 
 
 /**
@@ -32,13 +32,13 @@ public class CarbonBuildContext {
 	/**
 	 * 
 	 */
-	protected final AssetContainerModule container;
+	protected final ContainerModule container;
 
 
 	/**
 	 * 
 	 */
-	protected final AssetUpdateModule updater;
+	protected final UpdateModule updater;
 
 
 	/**
@@ -54,8 +54,8 @@ public class CarbonBuildContext {
 	 * @param container
 	 * @param updater
 	 */
-	public CarbonBuildContext(AssetContainerModule container, 
-			AssetUpdateModule updater, boolean isVerbose) {
+	public CarbonBuildContext(ContainerModule container, 
+			UpdateModule updater, boolean isVerbose) {
 		super();
 		this.container = container;
 		this.updater = updater;
@@ -88,7 +88,7 @@ public class CarbonBuildContext {
 
 
 
-	public WebAsset get(String webPathname) {
+	public WebDiskElement get(String webPathname) {
 		return container.get(webPathname);
 	}
 
@@ -98,12 +98,12 @@ public class CarbonBuildContext {
 	}
 
 
-	public AssetContainerModule getContainer() {
+	public ContainerModule getContainer() {
 		return container;
 	}
 
 
-	public AssetUpdateModule getUpdater() {
+	public UpdateModule getUpdater() {
 		return updater;
 	}
 

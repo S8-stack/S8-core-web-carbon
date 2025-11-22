@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.web;
+package com.s8.core.web.carbon.core;
 
 
 import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
@@ -18,16 +18,16 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.s8.core.arch.silicon.SiliconEngine;
-import com.s8.core.web.carbon.assets.WebAsset;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 
 
 /**
  */
-public class AssetUpdateModule {
+public class UpdateModule {
 	
 	private final SiliconEngine server;
 
-	Map<Path, WebAsset> watched;
+	Map<Path, WebDiskElement> watched;
 	
 	final WatchService watchService;
 
@@ -42,7 +42,7 @@ public class AssetUpdateModule {
 	/**
 	 * Creates a WatchService and registers the given directory
 	 */
-	public AssetUpdateModule(SiliconEngine server, boolean isVerbose) throws IOException {
+	public UpdateModule(SiliconEngine server, boolean isVerbose) throws IOException {
 		super();
 		this.server = server;
 		this.watched = new ConcurrentHashMap<>();
@@ -71,7 +71,7 @@ public class AssetUpdateModule {
 	 * @param path
 	 * @param asset
 	 */
-	public void appendWatched(Path path, WebAsset asset) {
+	public void appendWatched(Path path, WebDiskElement asset) {
 		watched.put(path, asset);
 	}
 	

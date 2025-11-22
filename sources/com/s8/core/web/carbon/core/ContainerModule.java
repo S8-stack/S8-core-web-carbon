@@ -1,10 +1,10 @@
-package com.s8.core.web.carbon.web;
+package com.s8.core.web.carbon.core;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 import com.s8.core.arch.silicon.SiliconEngine;
-import com.s8.core.web.carbon.assets.WebAsset;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.carbon.syntax.CarbonSyntax;
 
 
@@ -13,7 +13,7 @@ import com.s8.core.web.carbon.syntax.CarbonSyntax;
  * @author pierreconvert
  *
  */
-public class AssetContainerModule {
+public class ContainerModule {
 	
 	private final SiliconEngine server;
 	
@@ -22,12 +22,12 @@ public class AssetContainerModule {
 
 	//private Map<String, WebSourceModule> webSourcesModules;
 
-	ConcurrentMap<String, WebAsset> assets;
+	ConcurrentMap<String, WebDiskElement> assets;
 
 
 	private boolean isVerbose;
 	
-	public AssetContainerModule(SiliconEngine server, boolean isVerbose) {
+	public ContainerModule(SiliconEngine server, boolean isVerbose) {
 		super();
 		
 		this.server = server;
@@ -46,12 +46,12 @@ public class AssetContainerModule {
 	
 
 
-	public void appendAsset(String webPathname, WebAsset asset) {
+	public void appendAsset(String webPathname, WebDiskElement asset) {
 		assets.put(webPathname, asset);
 	}
 
 
-	public WebAsset get(String webPathname) {
+	public WebDiskElement get(String webPathname) {
 		return assets.get(webPathname);
 	}
 
@@ -59,7 +59,7 @@ public class AssetContainerModule {
 
 	public void start() throws Exception {
 		// specifiying base
-		WebAsset indexWebAsset = this.assets.get(CarbonSyntax.INDEX_WEB_PATHNAME);
+		WebDiskElement indexWebAsset = this.assets.get(CarbonSyntax.INDEX_WEB_PATHNAME);
 		if(indexWebAsset==null) {
 			throw new Exception("Missing /index.html");
 		}
@@ -87,7 +87,7 @@ public class AssetContainerModule {
 			this.hasBeenFound = false;
 		}
 
-		public abstract void on(WebAsset asset);
+		public abstract void on(WebDiskElement asset);
 
 		public boolean hasBeenFound() {
 			return hasBeenFound;
@@ -96,7 +96,7 @@ public class AssetContainerModule {
 
 
 
-	public WebAsset getAsset(String webPathname) {
+	public WebDiskElement getAsset(String webPathname) {
 		return assets.get(webPathname);
 	}
 

@@ -9,18 +9,21 @@ import java.nio.file.attribute.BasicFileAttributes;
 
 import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.web.carbon.S8CoreWebCarbon;
-import com.s8.core.web.carbon.assets.CachePolicy;
-import com.s8.core.web.carbon.assets.WebAsset;
-import com.s8.core.web.carbon.assets.basics.BasicWebAsset;
-import com.s8.meta.modular.S8WebSources;
+import com.s8.core.web.carbon.elements.CachePolicy;
+import com.s8.core.web.carbon.elements.WebDiskElement;
+import com.s8.core.web.carbon.elements.basics.BasicWebElement;
 
-public class WebSourcesBuilder {
+/**
+ * 
+ */
+public class WebElementsBuilder {
 	
-	private final Path localPath;
-	
-	private final boolean isVerbose;
-	
+	private final Path rootPath;
+
 	private CachePolicy cachePolicy;
+	
+	private boolean isVerbose;
+	
 	
 	
 	/**
@@ -28,15 +31,13 @@ public class WebSourcesBuilder {
 	 * @param webSources
 	 * @throws IOException
 	 */
-	public WebSourcesBuilder(S8WebSources webSources) throws IOException{
-		
-		
-		localPath = webSources.getLocalPath();
-		
-		cachePolicy = CachePolicy.getAuto(S8CoreWebCarbon.MODULE.getMode());
-
-		isVerbose = webSources.isVerbose();
+	public WebElementsBuilder(Path localPath, CachePolicy cachePolicy, boolean isVerbose) throws IOException {
+		super();
+		this.rootPath = localPath;
+		this.cachePolicy = CachePolicy.getAuto(S8CoreWebCarbon.MODULE.getMode());
+		this.isVerbose = isVerbose;
 	}
+	
 
 	/**
 	 * 
@@ -47,7 +48,7 @@ public class WebSourcesBuilder {
 
 		// register directory and sub-directories
 		
-		Files.walkFileTree(localPath, new FileVisitor<Path>() {
+		Files.walkFileTree(rootPath, new FileVisitor<Path>() {
 
 			@Override
 			public FileVisitResult preVisitDirectory(Path path, BasicFileAttributes attrs)
@@ -60,7 +61,7 @@ public class WebSourcesBuilder {
 			public FileVisitResult visitFile(Path path, BasicFileAttributes attrs) throws IOException {
 				
 				if(Files.isRegularFile(path)){
-					Path relativePath = localPath.relativize(path);
+					Path relativePath = rootPath.relativize(path);
 					String fileWebPathname = '/' + relativePath.toString();
 					capture(context, fileWebPathname, path);
 				}
@@ -108,7 +109,7 @@ public class WebSourcesBuilder {
 			}
 			
 			// build asset
-			WebAsset asset = createAsset(context, mimeType, webPathname, localPath, fragmentLength);
+			WebDiskElement asset = createWebElement(context, mimeType, webPathname, localPath, fragmentLength);
 			
 			// advertise
 			if(isVerbose) {
@@ -135,8 +136,8 @@ public class WebSourcesBuilder {
 	 * @param fragmentLength
 	 * @return
 	 */
-	private WebAsset createAsset(CarbonBuildContext context, MimeType mimeType, String webPathname, Path localPath, int fragmentLength) {
-		return new BasicWebAsset(context.getContainer(), 
+	private WebDiskElement createWebElement(CarbonBuildContext context, MimeType mimeType, String webPathname, Path localPath, int fragmentLength) {
+		return new BasicWebElement(context.getContainer(), 
 				mimeType,
 				webPathname, 
 				localPath, 

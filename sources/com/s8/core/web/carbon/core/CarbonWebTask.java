@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.web;
+package com.s8.core.web.carbon.core;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.base.io.files.mime.MimeType;
@@ -6,8 +6,8 @@ import com.s8.core.arch.silicon.SiException;
 import com.s8.core.arch.silicon.async.AsyncSiTask;
 import com.s8.core.arch.silicon.async.MthProfile;
 import com.s8.core.arch.titanium.handlers.h1.H1Handler;
-import com.s8.core.web.carbon.assets.Payload;
-import com.s8.core.web.carbon.assets.WebAsset;
+import com.s8.core.web.carbon.elements.Payload;
+import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.helium.http2.HTTP2_Status;
 import com.s8.core.web.helium.http2.headers.CacheControl;
 import com.s8.core.web.helium.http2.headers.ContentLength;
@@ -24,7 +24,7 @@ import com.s8.core.web.helium.http2.messages.HTTP2_Message;
 public class CarbonWebTask implements AsyncSiTask {
 
 	
-	private final AssetContainerModule module;
+	private final ContainerModule module;
 	
 	HTTP2_Message request;
 
@@ -34,7 +34,7 @@ public class CarbonWebTask implements AsyncSiTask {
 	 * @param module
 	 * @param request
 	 */
-	public CarbonWebTask(AssetContainerModule module, HTTP2_Message request) {
+	public CarbonWebTask(ContainerModule module, HTTP2_Message request) {
 		super();
 		this.module = module;
 		this.request = request;
@@ -52,7 +52,7 @@ public class CarbonWebTask implements AsyncSiTask {
 		String webPathname = request.path.pathname;
 
 		// look-up
-		WebAsset asset = module.getAsset(webPathname);
+		WebDiskElement asset = module.getAsset(webPathname);
 
 		if(asset!=null) {
 			asset.access(new H1Handler.Callback<Payload>() {
@@ -81,7 +81,7 @@ public class CarbonWebTask implements AsyncSiTask {
 		}
 	}
 
-	public void sendBytes(WebAsset webAsset, LinkedBytes bytes) {
+	public void sendBytes(WebDiskElement webAsset, LinkedBytes bytes) {
 
 		HTTP2_Message response = request.respond();
 		

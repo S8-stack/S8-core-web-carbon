@@ -1,4 +1,4 @@
-package com.s8.core.web.carbon.assets;
+package com.s8.core.web.carbon.elements;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
 
