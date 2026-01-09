@@ -9,16 +9,15 @@ import com.s8.core.arch.titanium.handlers.h1.H1Handler;
 import com.s8.core.web.carbon.elements.Payload;
 import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.helium.http2.HTTP2_Status;
-import com.s8.core.web.helium.http2.headers.CacheControl;
-import com.s8.core.web.helium.http2.headers.ContentLength;
-import com.s8.core.web.helium.http2.headers.ContentType;
-import com.s8.core.web.helium.http2.headers.Status;
-import com.s8.core.web.helium.http2.messages.HTTP2_Message;
+import com.s8.core.web.helium.http2.v2.arch.headers.Http2HeaderField;
+import com.s8.core.web.helium.http2.v2.in.request.Http2Request;
+import com.s8.core.web.helium.http2.v2.out.response.Http2Response;
 
 
 /**
  * 
  * @author pierreconvert
+ *le figaro
  *
  */
 public class CarbonWebTask implements AsyncSiTask {
@@ -26,7 +25,7 @@ public class CarbonWebTask implements AsyncSiTask {
 	
 	private final ContainerModule module;
 	
-	HTTP2_Message request;
+	Http2Request request;
 
 
 	/**
@@ -34,7 +33,7 @@ public class CarbonWebTask implements AsyncSiTask {
 	 * @param module
 	 * @param request
 	 */
-	public CarbonWebTask(ContainerModule module, HTTP2_Message request) {
+	public CarbonWebTask(ContainerModule module, Http2Request request) {
 		super();
 		this.module = module;
 		this.request = request;
@@ -49,7 +48,7 @@ public class CarbonWebTask implements AsyncSiTask {
 	public void run() {
 
 		// resolve
-		String webPathname = request.path.pathname;
+		String webPathname = request.getPath();
 
 		// look-up
 		WebDiskElement asset = module.getAsset(webPathname);
@@ -77,17 +76,19 @@ public class CarbonWebTask implements AsyncSiTask {
 			});
 		}
 		else {
+			
 			sendError(HTTP2_Status.NOT_FOUND, "Failed to find resource");
 		}
 	}
 
 	public void sendBytes(WebDiskElement webAsset, LinkedBytes bytes) {
 
-		HTTP2_Message response = request.respond();
+		Http2Response response = request.respond();
 		
 
 		
-		response.status = new Status(HTTP2_Status.OK);
+		//response.status = new Status(HTTP2_Status.OK);
+		response.appendHeader(Http2HeaderField.STATUS, Integer.toString(HTTP2_Status.OK.code));
 
 		// content-type
 		MimeType mime_Type = webAsset.getMimeType();
@@ -97,14 +98,17 @@ public class CarbonWebTask implements AsyncSiTask {
 					contentType+="; charset="+type.getEncoding();	
 				}
 			 */
-			response.contentType = new ContentType(mime_Type.template);
+			//response.contentType = new ContentType(mime_Type.template);
+			response.appendHeader(Http2HeaderField.CONTENT_TYPE, mime_Type.template);
 		}
 
 		
-		response.cacheControl = new CacheControl(webAsset.getCacheControl().value);
+		//response.cacheControl = new CacheControl(webAsset.getCacheControl().value);
+		response.appendHeader(Http2HeaderField.CACHE_CONTROL, webAsset.getCacheControl().value);
 
 		// content-length
-		response.contentLength = new ContentLength(Long.toString(bytes.getBytecount()));
+		//response.contentLength = new ContentLength(Long.toString(bytes.getBytecount()));
+		response.appendHeader(Http2HeaderField.CONTENT_LENGTH, Long.toString(bytes.getBytecount()));
 
 		response.appendDataFragment(bytes);
 		response.send();
@@ -114,14 +118,19 @@ public class CarbonWebTask implements AsyncSiTask {
 	public void sendError(HTTP2_Status status, String message) {
 
 		byte[] bytes = message.getBytes();
-		HTTP2_Message response = request.respond();
+		Http2Response response = request.respond();
 
 		// headers
-		response.status = new Status(status);
+		//response.status = new Status(status);
+		response.appendHeader(Http2HeaderField.STATUS, Integer.toString(status.code));
+		
 		// MIME_Type.get("text").getTemplate() == "text"
-		response.contentType = new ContentType(MimeType.TEXT);
-		response.contentLength = new ContentLength(Integer.toString(bytes.length));
-
+		//response.contentType = new ContentType(MimeType.TEXT);
+		response.appendHeader(Http2HeaderField.CONTENT_TYPE, MimeType.TEXT.template);
+		
+		//response.contentLength = new ContentLength(Integer.toString(bytes.length));
+		response.appendHeader(Http2HeaderField.CONTENT_LENGTH, Integer.toString(bytes.length));
+		
 		response.appendDataFragment(new LinkedBytes(bytes));
 
 		response.send();
