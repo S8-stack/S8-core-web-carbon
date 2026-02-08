@@ -1,6 +1,6 @@
 package com.s8.core.web.carbon.elements;
 
-import com.s8.meta.environment.S8Mode;
+import com.s8.meta.env.environment.S8Mode;
 
 /**
  * 
