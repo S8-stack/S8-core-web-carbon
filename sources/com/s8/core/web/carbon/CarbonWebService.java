@@ -153,6 +153,6 @@ public class CarbonWebService {
 	}
 
 	public void stop() {
-		// TODO
+		updateModule.stop();
 	}
 }

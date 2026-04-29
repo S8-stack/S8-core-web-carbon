@@ -96,6 +96,11 @@ public class UpdateModule {
 
 
 	public void stop() {
+		try {
+			watchService.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 
 

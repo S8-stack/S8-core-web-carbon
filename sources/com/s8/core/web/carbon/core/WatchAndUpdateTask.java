@@ -6,6 +6,7 @@ import static java.nio.file.StandardWatchEventKinds.ENTRY_MODIFY;
 import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
 
 import java.io.IOException;
+import java.nio.file.ClosedWatchServiceException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.WatchEvent;
@@ -49,7 +50,7 @@ public class WatchAndUpdateTask implements WatchSiTask {
 		WatchKey key;
 		try {
 			key = module.watchService.take();
-		} catch (InterruptedException x) {
+		} catch (InterruptedException | ClosedWatchServiceException e) {
 			return null; // re-inject null task -> cause this task to abort its infinte loop
 		}
 
