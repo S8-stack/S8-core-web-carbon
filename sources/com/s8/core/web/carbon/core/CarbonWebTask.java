@@ -9,9 +9,9 @@ import com.s8.core.arch.titanium.handlers.h1.H1Handler;
 import com.s8.core.web.carbon.elements.Payload;
 import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.helium.http2.HTTP2_Status;
-import com.s8.core.web.helium.http2.v2.arch.headers.Http2HeaderField;
-import com.s8.core.web.helium.http2.v2.in.request.Http2Request;
-import com.s8.core.web.helium.http2.v2.out.response.Http2Response;
+import com.s8.core.web.helium.http2.headers.Http2HeaderField;
+import com.s8.core.web.helium.http2.std.in.request.Http2Request;
+import com.s8.core.web.helium.http2.std.out.response.Http2Response;
 
 
 /**
