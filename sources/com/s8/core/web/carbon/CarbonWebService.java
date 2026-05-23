@@ -12,8 +12,8 @@ import com.s8.core.web.carbon.core.ContainerModule;
 import com.s8.core.web.carbon.core.UpdateModule;
 import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.helium.http2.std.in.request.Http2Request;
-import com.s8.meta.env.build.S8BuildException;
 import com.s8.meta.env.modular.S8Module;
+import com.s8.meta.env.modular.S8ModuleException;
 import com.s8.meta.env.modular.S8ModuleUtilities;
 import com.s8.meta.env.modular.S8WebAssets;
 import com.s8.meta.env.modular.S8WebSources;
@@ -120,7 +120,7 @@ public class CarbonWebService {
 					| IllegalAccessException 
 					| NoSuchFieldException 
 					| SecurityException
-					| S8BuildException e) {
+					| S8ModuleException e) {
 				e.printStackTrace();
 			} 
 			catch (Exception e) {
