@@ -5,7 +5,6 @@ import java.util.concurrent.ConcurrentMap;
 
 import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.web.carbon.elements.WebDiskElement;
-import com.s8.core.web.carbon.syntax.CarbonSyntax;
 
 
 /**
@@ -59,12 +58,14 @@ public class ContainerModule {
 
 	public void start() throws Exception {
 		// specifiying base
+		/*
 		WebDiskElement indexWebAsset = this.assets.get(CarbonSyntax.INDEX_WEB_PATHNAME);
 		if(indexWebAsset==null) {
 			throw new Exception("Missing /index.html");
 		}
+		
 		this.assets.put(CarbonSyntax.ROOT_WEB_PATHNAME, indexWebAsset);
-
+		*/
 	}
 
 	/**
