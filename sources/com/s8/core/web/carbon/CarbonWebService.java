@@ -1,5 +1,9 @@
 package com.s8.core.web.carbon;
 
+import com.s8.api.meta.S8Module;
+import com.s8.api.meta.S8ModuleException;
+import com.s8.api.meta.S8WebAssets;
+import com.s8.api.meta.S8WebSources;
 import com.s8.base.io.xml.annotations.XML_SetAttribute;
 import com.s8.base.io.xml.annotations.XML_SetElement;
 import com.s8.base.io.xml.annotations.XML_Type;
@@ -12,11 +16,7 @@ import com.s8.core.web.carbon.core.ContainerModule;
 import com.s8.core.web.carbon.core.UpdateModule;
 import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.helium.http2.std.in.request.Http2Request;
-import com.s8.meta.env.modular.S8Module;
-import com.s8.meta.env.modular.S8ModuleException;
-import com.s8.meta.env.modular.S8ModuleUtilities;
-import com.s8.meta.env.modular.S8WebAssets;
-import com.s8.meta.env.modular.S8WebSources;
+import com.s8.meta.aluminium.modular.AlModuleUtilities;
 
 /**
  * 
@@ -86,7 +86,7 @@ public class CarbonWebService {
 		/* load modules */
 		layer.modules().forEach(module -> {
 			try {
-				S8Module s8Module = S8ModuleUtilities.retrieveS8Counterpart(module, false);
+				S8Module s8Module = AlModuleUtilities.retrieveS8Counterpart(module, false);
 				if(s8Module != null) {
 					
 					
