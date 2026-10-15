@@ -86,6 +86,9 @@ public class CarbonWebService {
 		
 		/* load modules */
 		layer.modules().forEach(module -> {
+			if(isVerbose) {
+				System.out.println("Loading web ressources of module : "+module.getName());
+			}
 			try {
 				S8Module s8Module = AlModuleUtilities.retrieveS8Counterpart(module, false);
 				if(s8Module != null) {
