@@ -8,7 +8,7 @@ import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.carbon.elements.Payload;
 import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.carbon.elements.WebDiskElementWatcher;
-import com.s8.core.web.helium.http2.HTTP2_Status;
+import com.s8.core.web.helium.http.HTTP_Status;
 
 
 /**
@@ -72,7 +72,7 @@ public abstract class BundleWebDiskElement extends WebDiskElement implements Web
 
 		@Override
 		public void onFailed(SiException error) {
-			switchToError(new SiException(HTTP2_Status.Failed_Dependency.code, error.getMessage()));
+			switchToError(new SiException(HTTP_Status.FAILED_DEPENDENCY.code, error.getMessage()));
 		}
 	}
 

@@ -84,7 +84,7 @@ public abstract class WebDiskElement extends H1Handler<Payload> {
 	 */
 	/*
 	protected void unpark() {
-		if(status==HTTP2_Status.OK) {
+		if(status==HTTP_Status.OK) {
 			while(!callbacks.isEmpty()) {
 				callbacks.poll().onSuccessfullyLoaded(getBytes());
 			}

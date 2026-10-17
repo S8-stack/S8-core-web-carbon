@@ -8,7 +8,7 @@ import com.s8.core.arch.silicon.async.MthProfile;
 import com.s8.core.arch.titanium.handlers.h1.H1Handler;
 import com.s8.core.web.carbon.elements.Payload;
 import com.s8.core.web.carbon.elements.WebDiskElement;
-import com.s8.core.web.helium.http2.HTTP2_Status;
+import com.s8.core.web.helium.http.HTTP_Status;
 import com.s8.core.web.helium.http2.headers.Http2HeaderField;
 import com.s8.core.web.helium.http2.std.in.request.Http2Request;
 import com.s8.core.web.helium.http2.std.out.response.Http2Response;
@@ -68,8 +68,8 @@ public class CarbonWebTask implements AsyncSiTask {
 
 				@Override
 				public void onFailed(SiException error) {
-					//HTTP2_Status status, String message
-					sendError(HTTP2_Status.byCode(error.code), error.getMessage());
+					//HTTP_Status status, String message
+					sendError(HTTP_Status.byCode(error.code), error.getMessage());
 				}
 
 				
@@ -77,7 +77,7 @@ public class CarbonWebTask implements AsyncSiTask {
 		}
 		else {
 			
-			sendError(HTTP2_Status.NOT_FOUND, "Failed to find resource");
+			sendError(HTTP_Status.NOT_FOUND, "Failed to find resource");
 		}
 	}
 
@@ -87,8 +87,8 @@ public class CarbonWebTask implements AsyncSiTask {
 		
 
 		
-		//response.status = new Status(HTTP2_Status.OK);
-		response.appendHeader(Http2HeaderField.STATUS, Integer.toString(HTTP2_Status.OK.code));
+		//response.status = new Status(HTTP_Status.OK);
+		response.appendHeader(Http2HeaderField.STATUS, Integer.toString(HTTP_Status.OK.code));
 
 		// content-type
 		MimeType mime_Type = webAsset.getMimeType();
@@ -115,7 +115,7 @@ public class CarbonWebTask implements AsyncSiTask {
 	}
 
 
-	public void sendError(HTTP2_Status status, String message) {
+	public void sendError(HTTP_Status status, String message) {
 
 		byte[] bytes = message.getBytes();
 		Http2Response response = request.respond();

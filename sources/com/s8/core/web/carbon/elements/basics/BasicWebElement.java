@@ -11,7 +11,7 @@ import com.s8.core.web.carbon.core.FileDiskTask;
 import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.carbon.elements.Payload;
 import com.s8.core.web.carbon.elements.WebDiskElement;
-import com.s8.core.web.helium.http2.HTTP2_Status;
+import com.s8.core.web.helium.http.HTTP_Status;
 
 /**
  * 
@@ -95,12 +95,12 @@ public class BasicWebElement extends WebDiskElement {
 
 		@Override
 		public void onNotFound() {
-			switchToError(new SiException(HTTP2_Status.NOT_FOUND.code, "failed to find resource"));
+			switchToError(new SiException(HTTP_Status.NOT_FOUND.code, "failed to find resource"));
 		}
 
 		@Override
 		public void onFailedLoad() {
-			switchToError(new SiException(HTTP2_Status.BAD_REQUEST.code, "failed to find resource"));
+			switchToError(new SiException(HTTP_Status.BAD_REQUEST.code, "failed to find resource"));
 		}
 
 		@Override
