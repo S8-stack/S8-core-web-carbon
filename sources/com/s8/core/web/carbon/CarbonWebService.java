@@ -14,9 +14,7 @@ import com.s8.core.web.carbon.build.WebElementsBuilder;
 import com.s8.core.web.carbon.core.CarbonWebTask;
 import com.s8.core.web.carbon.core.ContainerModule;
 import com.s8.core.web.carbon.core.UpdateModule;
-import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.helium.http2.std.in.request.Http2Request;
-import com.s8.meta.aluminium.modular.AlModule;
 import com.s8.meta.aluminium.modular.AlModuleUtilities;
 
 /**
@@ -100,7 +98,7 @@ public class CarbonWebService {
 						
 						WebElementsBuilder builder = new WebElementsBuilder(
 								webSources.getLocalPath(), /* root path */
-								CachePolicy.getAuto(((AlModule) S8CoreWebCarbon.MODULE).getMode()), /* infer cache policy */
+								CachePolicy.getAuto(S8CoreWebCarbon.MODULE.getGrade()), /* infer cache policy */
 								webSources.isLoadingVerbose());
 						
 						builder.build(context);

@@ -1,6 +1,6 @@
-package com.s8.core.web.carbon.elements;
+package com.s8.core.web.carbon;
 
-import com.s8.tools.env.S8Mode;
+import com.s8.api.meta.S8Grade;
 
 /**
  * 
@@ -48,15 +48,13 @@ public enum CachePolicy {
 	 * @param mode
 	 * @return
 	 */
-	public static CachePolicy getAuto(S8Mode mode) {
-		switch(mode) {
-		case DEV : return DEBUG;
-		case PROD : return STABLE;
+	public static CachePolicy getAuto(S8Grade grade) {
+		switch(grade) {
+		case DEVELOPMENT, TESTING : return DEBUG;
+		case PRODUCTION, LEGACY : return STABLE;
 		default : return DEBUG;
 		}
 	}
-	
-	
 	
 	
 }

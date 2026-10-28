@@ -30,9 +30,7 @@ module com.s8.core.web.carbon {
 	requires transitive com.s8.core.arch.silicon;
 	requires transitive com.s8.core.arch.titanium;
 	requires transitive com.s8.core.web.helium;
-	
 	requires transitive com.s8.meta.aluminium;
-	requires com.s8.tools;
 	/* </dependencies> */
 
 

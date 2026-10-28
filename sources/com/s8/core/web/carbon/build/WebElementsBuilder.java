@@ -8,11 +8,10 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 
 import com.s8.base.io.files.mime.MimeType;
+import com.s8.core.web.carbon.CachePolicy;
 import com.s8.core.web.carbon.S8CoreWebCarbon;
-import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.carbon.elements.basics.BasicWebElement;
-import com.s8.meta.aluminium.modular.AlModule;
 
 /**
  * 
@@ -35,7 +34,7 @@ public class WebElementsBuilder {
 	public WebElementsBuilder(Path localPath, CachePolicy cachePolicy, boolean isVerbose) throws IOException {
 		super();
 		this.rootPath = localPath;
-		this.cachePolicy = CachePolicy.getAuto(((AlModule) S8CoreWebCarbon.MODULE).getMode());
+		this.cachePolicy = CachePolicy.getAuto(S8CoreWebCarbon.MODULE.getGrade());
 		this.isVerbose = isVerbose;
 	}
 	

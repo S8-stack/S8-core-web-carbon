@@ -6,6 +6,7 @@ import java.util.List;
 import com.s8.base.io.files.mime.MimeType;
 import com.s8.core.arch.silicon.SiliconEngine;
 import com.s8.core.arch.titanium.handlers.h1.H1Handler;
+import com.s8.core.web.carbon.CachePolicy;
 import com.s8.core.web.carbon.core.ContainerModule;
 
 

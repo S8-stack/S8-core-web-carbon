@@ -4,8 +4,8 @@ import java.util.List;
 
 import com.s8.base.io.bytes.linked.LinkedBytes;
 import com.s8.base.io.files.mime.MimeType;
+import com.s8.core.web.carbon.CachePolicy;
 import com.s8.core.web.carbon.core.ContainerModule;
-import com.s8.core.web.carbon.elements.CachePolicy;
 import com.s8.core.web.carbon.elements.WebDiskElement;
 import com.s8.core.web.carbon.elements.basics.BasicWebElement;
 
