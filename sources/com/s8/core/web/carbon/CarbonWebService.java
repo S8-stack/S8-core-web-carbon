@@ -143,6 +143,19 @@ public class CarbonWebService {
 
 
 	/**
+	 * Explicit path
+	 * (might be different from the request.getPath() for redirection purposes).
+	 * 
+	 * @param request
+	 */
+	public void serve(String path, Http2Request request) {
+		if(isVerbose) {
+			System.out.println("---> CARBON: "+path);
+		}
+		app.pushAsyncTask(new CarbonWebTask(webModule, path, request));
+	}
+	
+	/**
 	 * 
 	 * 
 	 * @param request

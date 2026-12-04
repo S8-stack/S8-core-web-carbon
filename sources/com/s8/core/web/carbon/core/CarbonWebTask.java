@@ -25,7 +25,13 @@ public class CarbonWebTask implements AsyncSiTask {
 	
 	private final ContainerModule module;
 	
-	Http2Request request;
+	
+	/**
+	 * Might override the path header of the request for redirection purposes
+	 */
+	private final String webPathname;
+	
+	private final Http2Request request;
 
 
 	/**
@@ -34,8 +40,19 @@ public class CarbonWebTask implements AsyncSiTask {
 	 * @param request
 	 */
 	public CarbonWebTask(ContainerModule module, Http2Request request) {
+		this(module, request.getPath(), request);
+	}
+	
+	
+	/**
+	 * 
+	 * @param module
+	 * @param request
+	 */
+	public CarbonWebTask(ContainerModule module, String path, Http2Request request) {
 		super();
 		this.module = module;
+		this.webPathname = path;
 		this.request = request;
 	}
 
@@ -47,8 +64,6 @@ public class CarbonWebTask implements AsyncSiTask {
 	@Override
 	public void run() {
 
-		// resolve
-		String webPathname = request.getPath();
 
 		// look-up
 		WebDiskElement asset = module.getAsset(webPathname);
